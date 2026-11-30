@@ -24,12 +24,12 @@ create_user() {
     username="${first_name,,}.${last_name,,}"
     password=$(tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c 12)
 
-    printf "%-15s %s\n" "$username" "$password" >> "$USERPASS_FILE"
-
     if id "$username" &>/dev/null; then
         echo "User $username already exists. Skipping."
         return
     fi
+
+    printf "%-15s %s\n" "$username" "$password" >> "$USERPASS_FILE"
 
     if useradd -m -s /bin/bash "$username"; then
         if echo "$username:$password" | chpasswd; then
