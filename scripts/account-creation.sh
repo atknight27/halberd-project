@@ -22,7 +22,7 @@ create_user() {
     last_name="$(echo "$last_name" | xargs)"
 
     username="${first_name,,}.${last_name,,}"
-    password=$(head -c 12 /dev/urandom | tr -dc 'a-zA-Z0-9')
+    password=$(tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c 12)
 
     printf "%-15s %s\n" "$username" "$password" >> "$USERPASS_FILE"
 
@@ -41,7 +41,7 @@ create_user() {
 	fi
     else
         echo "Failed to create user $username."
-  	return 1 
+  	    return 1 
     fi
 }
 
@@ -60,7 +60,6 @@ automatic_user_creation() {
         return 1
     fi
     done < "$FACULTY_FILE"
-    done < "$USERPASS_FILE"
 
     echo "User creation process completed."
 }
